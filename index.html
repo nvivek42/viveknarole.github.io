@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -194,8 +194,51 @@ nav a.active::after{
 }
 .theme-btn:hover{border-color:var(--ink);color:var(--ink);background:var(--surface-subtle)}
 
+/* Mobile nav + hamburger */
+.menu-btn{
+  display:none;
+  appearance:none;background:transparent;border:1px solid var(--rule);
+  color:var(--muted);width:2.1rem;height:2.1rem;border-radius:8px;
+  place-items:center;cursor:pointer;font-size:1.15rem;line-height:1;
+  transition:border-color .18s ease,color .18s ease;flex-shrink:0;
+}
+.menu-btn:hover{border-color:var(--ink);color:var(--ink)}
 @media (max-width:640px){
   nav{display:none}
+  nav.nav-open{
+    display:flex;flex-direction:column;gap:0;
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--surface);border-bottom:1px solid var(--rule);
+    padding:.75rem 1.5rem 1rem;box-shadow:0 8px 24px -8px rgba(0,0,0,.12);
+    z-index:40;
+  }
+  nav.nav-open a{
+    padding:.65rem 0;border-bottom:1px solid var(--rule);font-size:1rem;
+  }
+  nav.nav-open a:last-child{border-bottom:none}
+  .menu-btn{display:inline-grid}
+  header .wrap{position:relative}
+}
+@media (max-width:640px){
+  body{font-size:1rem}
+  h1{font-size:clamp(1.75rem,8vw,2.5rem)}
+  .lede{font-size:1.05rem}
+  .facts{grid-template-columns:1fr;gap:.85rem 0}
+  .role-pill{white-space:normal}
+  .actions{flex-direction:column;align-items:stretch;gap:.7rem}
+  .actions .btn{text-align:center;justify-content:center;width:100%}
+  .section-grid{gap:1.25rem}
+  .section-head{margin-bottom:.25rem}
+  .card{padding:1.25rem}
+  .card-top{flex-direction:column;gap:.5rem}
+  .bento-card{padding:1.2rem 1.3rem}
+  .pull-quote{margin:1.25rem 0;padding:.9rem 1rem;font-size:1.05rem}
+  .faq-content details{padding:.9rem 1rem}
+  .contact-links{flex-direction:column;align-items:stretch}
+  .contact-links .btn,
+  .contact-links .copy-btn{width:100%;text-align:center;justify-content:center;box-sizing:border-box}
+  .wrap{padding:0 1rem}
+  .ai-box{padding:1.25rem 1.3rem}
 }
 
 /* Hero Section Styles */
@@ -537,12 +580,13 @@ footer .wrap{
       <span>Vivek Narole</span>
     </a>
     <div class="nav-wrap">
-      <nav aria-label="Main">
+      <nav id="main-nav" aria-label="Main">
         <a href="#work">Work</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">◐</button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">&#x2630;</button>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">◐</button>
     </div>
   </div>
 </header>
@@ -749,6 +793,26 @@ footer .wrap{
 
 <script>
 (function(){
+  // Hamburger menu toggle
+  var menuBtn = document.getElementById('menu-btn');
+  var mainNav = document.getElementById('main-nav');
+  if (menuBtn && mainNav) {
+    menuBtn.addEventListener('click', function(){
+      var open = mainNav.classList.toggle('nav-open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuBtn.textContent = open ? '\u2715' : '\u2630';
+    });
+    mainNav.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click', function(){
+        mainNav.classList.remove('nav-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Open menu');
+        menuBtn.textContent = '\u2630';
+      });
+    });
+  }
+
   // Header scroll hairline
   var header = document.getElementById('site-header');
   function onScroll(){
