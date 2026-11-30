@@ -1,0 +1,316 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Support Diagnostics with Safe Auto-Fix | Vivek Narole</title>
+<meta name="description" content="A ticketing system with a rule-based diagnostic engine that reads PC signals, finds likely root causes and runs low-risk fixes behind safety checks and rollback.">
+<meta property="og:title" content="IT Support Diagnostics with Safe Auto-Fix | Vivek Narole">
+<meta property="og:description" content="Twelve signal collectors, a rule engine IT can edit, and seven low-risk fixes that run only behind three checks.">
+<meta property="og:url" content="https://viveknarole.com/work/it-diagnostics/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vivek Narole">
+<meta property="og:image" content="https://viveknarole.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Vivek Narole">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://viveknarole.com/work/it-diagnostics/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23161614'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23fafaf8' font-family='sans-serif' font-weight='bold' font-size='50'%3EVN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  (function(){
+    var saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+  })();
+</script>
+<style>
+:root{
+  --bg:#fafaf8;
+  --surface:#ffffff;
+  --surface-subtle:#f2f2ee;
+  --ink:#161614;
+  --muted:#5c5c56;
+  --rule:#e4e4de;
+  --accent:#b83227;
+  --accent-soft:rgba(184,50,39,.08);
+  --ok:#1f7a4c;
+  --ok-soft:rgba(31,122,76,.1);
+  --btn-bg:#161614;
+  --btn-ink:#fafaf8;
+  --header-bg:rgba(250,250,248,.85);
+  --head:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --radius:12px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1113;
+    --surface:#16191d;
+    --surface-subtle:#1d2127;
+    --ink:#ededeb;
+    --muted:#9b9ea3;
+    --rule:#262a30;
+    --accent:#ef7a70;
+    --accent-soft:rgba(239,122,112,.12);
+    --ok:#4ade80;
+    --ok-soft:rgba(74,222,128,.12);
+    --btn-bg:#ededeb;
+    --btn-ink:#0f1113;
+    --header-bg:rgba(15,17,19,.82);
+    color-scheme:dark;
+  }
+}
+[data-theme="dark"]{
+  --bg:#0f1113;
+  --surface:#16191d;
+  --surface-subtle:#1d2127;
+  --ink:#ededeb;
+  --muted:#9b9ea3;
+  --rule:#262a30;
+  --accent:#ef7a70;
+  --accent-soft:rgba(239,122,112,.12);
+  --ok:#4ade80;
+  --ok-soft:rgba(74,222,128,.12);
+  --btn-bg:#ededeb;
+  --btn-ink:#0f1113;
+  --header-bg:rgba(15,17,19,.82);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:1.125rem;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{
+  color:inherit;
+  text-decoration-color:var(--rule);
+  text-decoration-thickness:1.5px;
+  text-underline-offset:4px;
+  transition:color .18s ease,text-decoration-color .18s ease;
+}
+a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.5rem}
+
+header{
+  position:sticky;top:0;z-index:50;
+  background:var(--header-bg);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rule);
+}
+header .wrap{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:1rem;padding-bottom:1rem;
+}
+.brand{
+  display:flex;align-items:center;gap:.65rem;
+  font-family:var(--head);font-weight:700;font-size:1rem;
+  text-decoration:none;letter-spacing:-.01em;
+}
+.brand-mark{
+  display:inline-grid;place-items:center;
+  width:1.75rem;height:1.75rem;border-radius:6px;
+  background:var(--btn-bg);color:var(--btn-ink);
+  font-family:var(--mono);font-size:.75rem;font-weight:500;
+}
+.header-actions{display:flex;align-items:center;gap:1.25rem}
+.back-link{
+  font-family:var(--head);font-size:.9rem;font-weight:600;
+  text-decoration:none;color:var(--muted);
+}
+.back-link:hover{color:var(--ink)}
+.theme-btn{
+  appearance:none;background:transparent;border:1px solid var(--rule);
+  color:var(--muted);width:2.1rem;height:2.1rem;border-radius:8px;
+  display:inline-grid;place-items:center;cursor:pointer;
+  font-size:.95rem;line-height:1;
+  transition:border-color .18s ease,color .18s ease;
+}
+.theme-btn:hover{border-color:var(--ink);color:var(--ink)}
+
+article{padding:clamp(2.5rem,5vw,4rem) 0 4rem}
+.eyebrow{
+  display:inline-block;
+  font-family:var(--mono);font-size:.8rem;font-weight:500;
+  color:var(--accent);letter-spacing:.06em;
+  margin-bottom:1rem;text-transform:uppercase;
+}
+h1{
+  font-family:var(--head);font-weight:700;
+  font-size:clamp(2rem,5vw,3.15rem);
+  line-height:1.14;letter-spacing:-.02em;
+  margin:0 0 1.5rem;
+}
+.lede{
+  font-size:clamp(1.15rem,2vw,1.35rem);
+  line-height:1.6;color:var(--muted);
+  margin:0 0 2.5rem;padding-bottom:2rem;
+  border-bottom:1px solid var(--rule);
+}
+h2{
+  font-family:var(--head);font-weight:700;
+  font-size:1.6rem;letter-spacing:-.015em;
+  line-height:1.25;margin:2.5rem 0 1rem;
+}
+p{margin:0 0 1.35rem}
+ul{margin:0 0 1.5rem;padding-left:1.35rem}
+li{margin-bottom:.5rem}
+
+.pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.5rem 0 2.5rem}
+.pill{
+  font-family:var(--mono);font-size:.78rem;
+  color:var(--muted);background:var(--surface-subtle);
+  border:1px solid var(--rule);
+  padding:.25rem .65rem;border-radius:6px;
+}
+
+.box{
+  background:var(--surface);border:1px solid var(--rule);
+  border-radius:var(--radius);padding:1.5rem 1.75rem;
+  margin:2.5rem 0;
+}
+.box h3{
+  font-family:var(--head);font-size:1.15rem;font-weight:700;
+  margin:0 0 .75rem;
+}
+.box p{margin-bottom:.85rem}
+.box p:last-child{margin-bottom:0}
+
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--btn-bg);color:var(--btn-ink);
+  padding:.75rem 1.35rem;border-radius:8px;
+  text-decoration:none;font-weight:700;
+  font-family:var(--head);font-size:.95rem;
+  border:1px solid transparent;
+  transition:background .18s ease,color .18s ease;
+}
+.btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+footer{
+  border-top:1px solid var(--rule);
+  padding:2.5rem 0;color:var(--muted);
+  font-family:var(--head);font-size:.9rem;
+}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+
+@media (max-width:640px){
+  .wrap{padding:0 1rem}
+  body{font-size:1rem}
+  h1{font-size:clamp(1.75rem,7vw,2.3rem)}
+  .lede{font-size:1.05rem}
+  .header-actions{gap:.75rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">VN</span>
+      <span>Vivek Narole</span>
+    </a>
+    <div class="header-actions">
+      <a class="back-link" href="/#work">&larr; All work</a>
+      <a class="back-link" href="/work/inventory-valuation/">Inventory case study &rarr;</a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">&#x25D0;</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="wrap">
+    <span class="eyebrow">Case Study &bull; IT Operations Automation</span>
+    <h1>IT support diagnostics that fix the low-risk problems themselves</h1>
+    <p class="lede">IT support depended on engineers diagnosing each problem from memory and typing fixes by hand, machine by machine. I built a ticketing system with a diagnostic engine that reads signals from the user’s PC, works out the likely root cause, and fixes low-risk problems by itself.</p>
+    <!-- ADD if shareable: tickets per month, share auto-resolved, time saved. -->
+
+    <div class="pills" aria-label="Technology stack">
+      <span class="pill">C#</span>
+      <span class="pill">.NET 8</span>
+      <span class="pill">WPF</span>
+      <span class="pill">MySQL</span>
+      <span class="pill">YAML rules</span>
+    </div>
+
+    <h2>What it reads</h2>
+    <p>Twelve collectors read the health of a PC: processor, memory, disk, network, printers, sign-in, Outlook, VPN, display, licensing and peripherals.</p>
+
+    <h2>How it decides</h2>
+    <p>A rule engine turns those signals into a likely root cause across 28+ categories, each with a confidence score. The rules sit in a YAML file that IT can edit, so the logic changes without new software.</p>
+
+    <h2>When a fix may run on its own</h2>
+    <p>Seven low-risk fixes, such as restarting the print spooler or flushing the DNS cache, can run automatically. All three conditions must hold:</p>
+    <ul>
+      <li>The master auto-fix switch is on</li>
+      <li>The fix is explicitly classed as low risk</li>
+      <li>The fix is present on the approved whitelist</li>
+    </ul>
+    <p>The previous state is saved first, so a failed fix can be rolled back. Anything outside that approved whitelist is left to an IT engineer.</p>
+
+    <h2>Design decisions</h2>
+    <ul>
+      <li><strong>Rules in a file, not in compiled code.</strong> Diagnostic rules change frequently as new software updates roll out. An external file edit is faster and safer than recompiling and releasing new desktop binaries.</li>
+      <li><strong>Two distinct audiences.</strong> End users get plain-English, reassuring explanations. IT support agents get the full technical details, error codes, and PowerShell commands.</li>
+      <li><strong>Fewer instant fixes by design.</strong> A mistaken automated remediation applied to an employee's workstation causes more downtime than a standard ticket triage. Defensive limits prevent cascading failures.</li>
+    </ul>
+
+    <h2>Ticketing &amp; enterprise controls</h2>
+    <p>The system includes full ticket lifecycle management, SLA tracking, role-based access control, an auditable change log, and operational reporting.</p>
+
+    <h2>Stack &amp; confidentiality</h2>
+    <p>Built with <strong>C#, .NET 8, WPF, MySQL, and YAML rules</strong>. Built for an employer, so company details, internal network data, and proprietary business rules stay private.</p>
+
+    <div class="box">
+      <h3>Next steps &amp; conversation</h3>
+      <p>I am open to roles building internal tools, process automation, and BizOps-tech systems.</p>
+      <p style="margin-top:1.25rem">
+        <a class="btn" href="mailto:viveknarole100@gmail.com">Email viveknarole100@gmail.com</a>
+        <a class="back-link" style="margin-left:1rem" href="/work/inventory-valuation/">Read Inventory Valuation case study &rarr;</a>
+      </p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Vivek Narole</span>
+    <a class="back-link" href="/">Back to homepage &uarr;</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggle = document.getElementById('theme-toggle');
+  function getEffectiveTheme(){
+    var set = document.documentElement.getAttribute('data-theme');
+    if (set) return set;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function updateToggleIcon(){
+    var isDark = getEffectiveTheme() === 'dark';
+    toggle.textContent = isDark ? '\u2600' : '\u263E';
+    toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  updateToggleIcon();
+  toggle.addEventListener('click', function(){
+    var next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateToggleIcon();
+  });
+})();
+</script>
+</body>
+</html>
