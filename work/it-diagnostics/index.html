@@ -6,7 +6,7 @@
 <title>IT Support Diagnostics with Safe Auto-Fix | Vivek Narole</title>
 <meta name="description" content="A ticketing system with a rule-based diagnostic engine that reads PC signals, finds likely root causes and runs low-risk fixes behind safety checks and rollback.">
 <meta property="og:title" content="IT Support Diagnostics with Safe Auto-Fix | Vivek Narole">
-<meta property="og:description" content="Twelve signal collectors, a rule engine IT can edit, and seven low-risk fixes that run only behind three checks.">
+<meta property="og:description" content="A rule-based diagnostic engine that reads workstation telemetry, maps root causes, and executes whitelisted low-risk auto-fixes behind rollback checks.">
 <meta property="og:url" content="https://viveknarole.com/work/it-diagnostics/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Vivek Narole">
@@ -245,13 +245,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     </div>
 
     <h2>What it reads</h2>
-    <p>Twelve collectors read the health of a PC: processor, memory, disk, network, printers, sign-in, Outlook, VPN, display, licensing and peripherals.</p>
+    <p>System collectors inspect standard workstation health telemetry: processor load, memory pressure, storage thresholds, local network connectivity, printing subsystems, and user authentication.</p>
 
     <h2>How it decides</h2>
-    <p>A rule engine turns those signals into a likely root cause across 28+ categories, each with a confidence score. The rules sit in a YAML file that IT can edit, so the logic changes without new software.</p>
+    <p>A rule engine maps these signals into diagnostic categories, each weighted with a confidence score. The rules sit in an external YAML file, allowing IT administrators to refine diagnostic logic without redeploying desktop binaries.</p>
 
     <h2>When a fix may run on its own</h2>
-    <p>Seven low-risk fixes, such as restarting the print spooler or flushing the DNS cache, can run automatically. All three conditions must hold:</p>
+    <p>A curated whitelist of low-risk auto-remediations (such as restarting the print spooler or clearing DNS caches) can execute automatically when three safety conditions are met:</p>
     <ul>
       <li>The master auto-fix switch is on</li>
       <li>The fix is explicitly classed as low risk</li>

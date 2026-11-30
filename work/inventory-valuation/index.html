@@ -6,7 +6,7 @@
 <title>Automating Ind AS 2 Inventory Valuation | Vivek Narole</title>
 <meta name="description" content="How I replaced a manufacturer's spreadsheet inventory valuation with a Python pipeline applying the Ind AS 2 lower-of-cost-or-NRV rule, with a traceable Excel output.">
 <meta property="og:title" content="Automating Ind AS 2 Inventory Valuation | Vivek Narole">
-<meta property="og:description" content="A Python pipeline that applies the lower-of-cost-or-NRV rule across about 184 products and produces a workbook finance can trace line by line.">
+<meta property="og:description" content="A Python pipeline that automates month-end inventory valuation under Ind AS 2, applying the lower-of-cost-or-NRV rule with an audit-traceable Excel output.">
 <meta property="og:url" content="https://viveknarole.com/work/inventory-valuation/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Vivek Narole">
@@ -252,7 +252,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <article class="wrap">
     <span class="eyebrow">Case Study &bull; Finance Automation</span>
     <h1>Automating month-end inventory valuation under Ind AS 2</h1>
-    <p class="lede">A manufacturer valued its inventory across about 184 products using spreadsheets and a long manual checklist. I built a Python pipeline that applies the Ind AS 2 rule to every product and produces an Excel workbook where any number traces back to its source.</p>
+    <p class="lede">Valuing multi-tier manufacturing inventory previously required extensive manual spreadsheets and complex month-end checklists. I built an automated Python pipeline that applies the Ind AS 2 lower-of-cost-or-NRV rule across inventory categories and produces an audit-traceable workbook.</p>
     <!-- ADD if shareable: month-end time before and after. -->
 
     <div class="pills" aria-label="Technology stack">
@@ -322,8 +322,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <h2>How the cost is built</h2>
     <ul>
       <li>Raw material rates averaged from the purchase ledger</li>
-      <li>Bills of materials, with wastage and rejection allowances and melting loss</li>
-      <li>Seven overhead pools</li>
+      <li>Bills of materials (BOM), with operational scrap and shrinkage allowances</li>
+      <li>Allocated manufacturing overhead pools</li>
       <li>Subcontract, freight and commission</li>
     </ul>
 

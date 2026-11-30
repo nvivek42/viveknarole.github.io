@@ -649,9 +649,9 @@ footer .wrap{
           </div>
           <span class="list-label">STUFF I WORKED ON</span>
           <ul class="clean-list">
-            <li><strong>Signal collectors.</strong> Twelve collectors read the health of a PC: processor, memory, disk, network, printers, sign-in, Outlook, VPN, display, licensing and peripherals.</li>
-            <li><strong>Rule engine.</strong> Turns those signals into a likely root cause across 28+ categories, each with a confidence score. The rules sit in a file IT can edit, so the logic changes without new software.</li>
-            <li><strong>Safe auto-fix.</strong> Seven low-risk fixes, like restarting the print spooler or flushing the DNS cache, run on their own, but only when a master switch is on, the fix is classed low risk and it is on an approved list. The previous state is saved, so a failed fix can be undone.</li>
+            <li><strong>Signal collectors.</strong> System collectors inspect standard PC health telemetry: processor, memory, storage, network connectivity, printing subsystems, and user authentication.</li>
+            <li><strong>Rule engine.</strong> Evaluates collected signals against categorized failure modes, assigning confidence scores to likely root causes. Rules live in an external configuration file so logic updates without recompilation.</li>
+            <li><strong>Safe auto-fix.</strong> Whitelisted, low-risk remediations (like restarting the print spooler or clearing DNS caches) run automatically behind safety checks: a master kill switch, low-risk classification, and rollback state capture.</li>
             <li><strong>Two audiences.</strong> End users get plain-English steps. IT agents get the technical detail and commands.</li>
             <li><strong>Ticketing.</strong> Ticket lifecycle, SLA tracking, role-based access, an audit trail and reporting.</li>
           </ul>
@@ -668,7 +668,7 @@ footer .wrap{
             </div>
             <span class="badge-live">In use today</span>
           </div>
-          <p>A manufacturer valued its inventory across about 184 products using spreadsheets and a long manual checklist. I built a pipeline that calculates the valuation to the Ind AS 2 standard and produces an Excel file in which a finance team member can trace any number back to its source.</p>
+          <p>Month-end inventory valuation across diverse product lines previously depended on manual spreadsheets and extensive checklists. I built an automated pipeline that calculates valuation under Ind AS 2 and produces an audit-traceable Excel workbook where any number can be verified back to its source.</p>
           <!-- ADD when known: how long the old process took vs. the pipeline, how it was checked against the old method, and whether finance or auditors have accepted the output. -->
           <!-- ADD when ready: where and when, e.g. "[Company], [year] to present". -->
           <!-- SCREENSHOT SLOT (sample data only). Uncomment and edit:
@@ -683,7 +683,7 @@ footer .wrap{
           <span class="list-label">STUFF I WORKED ON</span>
           <ul class="clean-list">
             <li><strong>Lower of cost or net realisable value.</strong> For every product it works out production cost, landed cost and net realisable value, then applies the lower-of rule to work in progress, finished goods and goods in transit.</li>
-            <li><strong>Cost build-up.</strong> Works out what each product really cost to make: raw material rates averaged from the purchase ledger, bills of materials, wastage and rejection allowances, melting loss, seven overhead pools, plus subcontract, freight and commission.</li>
+            <li><strong>Cost build-up.</strong> Works out what each product really cost to make: weighted material procurement rates, bills of materials (BOM), scrap and shrinkage allowances, allocated overhead pools, and outbound freight/handling.</li>
             <li><strong>Exact money.</strong> Decimal arithmetic instead of floating-point numbers, so rounding errors do not creep into totals.</li>
             <li><strong>Built for audit.</strong> The Excel output keeps the original column references, so auditors can compare it with the old workbook.</li>
             <li><strong>Maintainable.</strong> A formula-by-formula guide maps every calculation to its source data and code, so someone other than me can maintain it.</li>
